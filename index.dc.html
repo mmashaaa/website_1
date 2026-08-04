@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#f7f2e8;color:#211d17;font-family:'Inter',-apple-system,'Segoe UI',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:#9c5a3c;text-decoration:none}
+a:hover{color:#6f3c26}
+.qa-photo{filter:grayscale(.15) sepia(.16) saturate(.78) contrast(1.04) brightness(.98);position:relative}
+</style>
+</helmet>
+
+<div style="max-width:1180px;margin:0 auto;padding:0 32px;position:sticky;top:0;z-index:20;background:color-mix(in srgb, #f7f2e8 90%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid #e4dac4;left:0;right:0">
+  <div style="display:flex;align-items:center;justify-content:space-between;height:88px;max-width:1180px;margin:0 auto">
+    <a href="index.dc.html" style="font-family:'Fraunces',Georgia,serif;font-size:22px;letter-spacing:.02em;font-weight:500;color:#211d17">The Quiet Atelier<small style="display:block;font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#948c78;font-weight:500;margin-top:4px">Field Notes · China</small></a>
+    <nav style="display:flex;gap:36px;align-items:center">
+      <a href="index.dc.html" style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#211d17;border-bottom:1px solid #9c5a3c;padding-bottom:5px">Home</a>
+      <a href="index.dc.html#journal" style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#55503f">Journal</a>
+      <a href="index.dc.html#regions" style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#55503f">Regions</a>
+      <a href="about.dc.html" style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#55503f">About</a>
+    </nav>
+  </div>
+</div>
+
+<section style="padding:76px 0;border-bottom:1px solid #e4dac4">
+  <div style="max-width:1180px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1fr .9fr;gap:64px;align-items:center">
+    <div>
+      <h1 style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(40px,5.6vw,68px);line-height:1.06;margin:0 0 30px;max-width:16ch;color:#211d17">Field Notes from China</h1>
+      <p style="font-size:19px;color:#55503f;max-width:58ch;margin:0 0 48px">A slow-travel journal through China's UNESCO World Heritage Sites — essays for those who travel deliberately, and want to understand a place before they photograph it.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,auto);gap:48px">
+        <div><span style="font-family:'Fraunces',Georgia,serif;font-size:32px;font-weight:500;color:#211d17;display:block">33</span><span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#948c78">Heritage sites</span></div>
+        <div><span style="font-family:'Fraunces',Georgia,serif;font-size:32px;font-weight:500;color:#211d17;display:block">9</span><span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#948c78">Regions</span></div>
+        <div><span style="font-family:'Fraunces',Georgia,serif;font-size:32px;font-weight:500;color:#211d17;display:block">3</span><span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#948c78">Years in the field</span></div>
+      </div>
+    </div>
+    <span class="qa-photo" style="display:block;aspect-ratio:4/5;overflow:hidden;border-radius:2px">
+      <img src="assets/images/the-land-from-which-space-was-removed.jpg" alt="Wulingyuan (Zhangjiajie), Hunan" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+    </span>
+  </div>
+</section>
+
+<sc-if value="{{ featured }}" hint-placeholder-val="{{ false }}">
+<section style="padding:80px 0;border-bottom:1px solid #e4dac4">
+  <div style="max-width:1180px;margin:0 auto;padding:0 32px">
+    <span style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#948c78;margin-bottom:28px;display:block">Featured Essay</span>
+    <a href="{{ featured.href }}" style="display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center">
+      <span class="qa-photo" style="display:block;aspect-ratio:4/3;overflow:hidden;background:#e4dac4;border-radius:2px">
+        <img src="{{ featured.image }}" alt="{{ featured.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+      </span>
+      <span style="display:flex;flex-direction:column;gap:20px">
+        <span style="display:flex;gap:8px;flex-wrap:wrap">
+          <sc-for list="{{ featured.tags }}" as="t" hint-placeholder-count="2">
+            <span style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#9c5a3c;border:1px solid #d9b98a;padding:5px 11px;border-radius:100px">{{ t }}</span>
+          </sc-for>
+        </span>
+        <span style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.15;color:#211d17">{{ featured.title }}</span>
+        <span style="font-size:16px;color:#55503f;line-height:1.7">{{ featured.excerpt }}</span>
+        <span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#211d17;display:inline-flex;gap:8px;align-items:center">Read the essay <span>&rarr;</span></span>
+      </span>
+    </a>
+  </div>
+</section>
+</sc-if>
+
+<section style="padding:72px 0 0" id="journal">
+  <div style="max-width:1180px;margin:0 auto;padding:0 32px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px;flex-wrap:wrap;gap:12px">
+      <h2 style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:30px;margin:0;color:#211d17">The Journal</h2>
+      <span style="font-size:13px;color:#948c78;letter-spacing:.05em">{{ activeTagLabelOnly }}</span>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:48px">
+      <button onClick="{{ clearTag }}" style="{{ allPillStyle }}">All</button>
+      <sc-for list="{{ tagList }}" as="tg" hint-placeholder-count="10">
+        <button onClick="{{ tg.onClick }}" style="{{ tg.style }}">{{ tg.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="padding:0 0 40px">
+  <div style="max-width:1180px;margin:0 auto;padding:0 32px">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e4dac4;border:1px solid #e4dac4">
+      <sc-for list="{{ visibleArticles }}" as="art" hint-placeholder-count="6">
+        <a href="{{ art.href }}" style="background:#f7f2e8;padding:0 30px 36px;display:flex;flex-direction:column;gap:16px" style-hover="background:#ffffff">
+          <span class="qa-photo" style="display:block;margin:0 -30px 4px;aspect-ratio:4/3;overflow:hidden;background:#e4dac4">
+            <img src="{{ art.image }}" alt="{{ art.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+          </span>
+          <span style="display:flex;gap:6px;flex-wrap:wrap;margin-top:20px">
+            <span style="font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#6d7a5c;border:1px solid #cdd3c2;padding:3px 9px;border-radius:100px">{{ art.region }}</span>
+          </span>
+          <span style="font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:21px;line-height:1.25;color:#211d17">{{ art.title }}</span>
+          <span style="font-size:14px;color:#55503f;flex-grow:1;line-height:1.6">{{ art.excerpt }}</span>
+          <span style="font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#55503f;display:inline-flex;align-items:center;gap:8px">Read the essay <span>&rarr;</span></span>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="padding:88px 0;border-top:1px solid #e4dac4" id="regions">
+  <div style="max-width:1180px;margin:0 auto;padding:0 32px">
+    <h2 style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:28px;margin:0 0 36px;color:#211d17">Explore by Region</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e4dac4;border:1px solid #e4dac4">
+      <sc-for list="{{ regionList }}" as="rg" hint-placeholder-count="9">
+        <button onClick="{{ rg.onClick }}" style="background:#f7f2e8;text-align:left;border:none;cursor:pointer;padding:26px 28px;display:flex;flex-direction:column;gap:6px;font-family:inherit" style-hover="background:#ffffff">
+          <span style="font-family:'Fraunces',Georgia,serif;font-size:19px;color:#211d17">{{ rg.name }}</span>
+          <span style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#948c78">{{ rg.count }} essays</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="padding:64px 0 96px;border-top:1px solid #e4dac4">
+  <div style="max-width:640px;margin:0 auto;padding:0 32px;text-align:center">
+    <h2 style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:26px;margin:0 0 14px;color:#211d17">Join the Journal</h2>
+    <p style="font-size:15px;color:#55503f;margin:0 0 28px">One new essay at a time, no schedule promised. A quiet note when there is somewhere new to visit.</p>
+    <form style="display:flex;gap:10px;max-width:420px;margin:0 auto" onSubmit="{{ onSubscribe }}">
+      <input type="email" required="true" placeholder="you@email.com" style="flex:1;padding:13px 16px;border:1px solid #e4dac4;background:#ffffff;font-family:inherit;font-size:14px;color:#211d17;border-radius:2px"></input>
+      <button type="submit" style="padding:13px 24px;background:#211d17;color:#f7f2e8;border:none;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px" style-hover="background:#9c5a3c">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer style="border-top:1px solid #e4dac4;padding:56px 0 64px;color:#948c78">
+  <div style="max-width:1180px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap">
+    <p style="font-size:13px;max-width:420px;line-height:1.7;margin:0">The Quiet Atelier is a slow-travel journal about China's UNESCO World Heritage Sites, written for people who prefer to understand a place before they photograph it.</p>
+    <div style="display:flex;gap:28px">
+      <a href="index.dc.html" style="font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#55503f">Home</a>
+      <a href="index.dc.html#journal" style="font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#55503f">Journal</a>
+      <a href="about.dc.html" style="font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#55503f">About</a>
+    </div>
+  </div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { articles: [], activeTag: null };
+
+  async componentDidMount() {
+    const mod = await import('./site-data.js');
+    this.data = mod;
+    this.setState({ articles: mod.ARTICLES });
+  }
+
+  pillStyle(active) {
+    return `font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:100px;cursor:pointer;font-family:inherit;` +
+      (active
+        ? `background:#211d17;color:#f7f2e8;border:1px solid #211d17;`
+        : `background:transparent;color:#55503f;border:1px solid #e4dac4;`);
+  }
+
+  renderVals() {
+    const articles = this.state.articles;
+    const activeTag = this.state.activeTag;
+    const allTags = this.data ? Array.from(new Set(articles.flatMap(a => [a.region, ...a.themes]))) : [];
+    const order = this.data ? [...this.data.THEMES, ...this.data.REGIONS] : [];
+    const sortedTags = allTags.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+
+    const tagList = sortedTags.map(tag => ({
+      label: tag,
+      style: this.pillStyle(activeTag === tag),
+      onClick: () => this.setState({ activeTag: activeTag === tag ? null : tag })
+    }));
+
+    const visible = activeTag
+      ? articles.filter(a => a.region === activeTag || a.themes.includes(activeTag))
+      : articles;
+
+    const visibleArticles = visible.map(a => ({
+      href: 'articles/' + a.slug + '.dc.html',
+      image: a.image || 'assets/images/' + a.slug + '.jpg',
+      alt: a.alt,
+      title: a.title,
+      excerpt: a.excerpt,
+      region: a.region
+    }));
+
+    const regionCounts = this.data ? this.data.REGIONS.map(r => ({
+      name: r,
+      count: articles.filter(a => a.region === r).length,
+      onClick: () => { this.setState({ activeTag: r }); }
+    })) : [];
+
+    const featuredArt = articles.find(a => a.slug === 'inside-tibets-largest-palace');
+    const featured = featuredArt ? {
+      href: 'articles/' + featuredArt.slug + '.dc.html',
+      image: featuredArt.image,
+      alt: featuredArt.alt,
+      title: featuredArt.title,
+      excerpt: featuredArt.excerpt,
+      tags: [featuredArt.region, ...featuredArt.themes]
+    } : null;
+
+    return {
+      visibleArticles,
+      visibleCount: visible.length,
+      activeTagLabelOnly: activeTag ? 'Tagged “' + activeTag + '”' : '',
+      tagList,
+      allPillStyle: this.pillStyle(activeTag === null),
+      clearTag: () => this.setState({ activeTag: null }),
+      regionList: regionCounts,
+      featured,
+      subscribeNote: 'A form for now — connect it to your mailing list of choice.',
+      onSubscribe: (e) => e.preventDefault()
+    };
+  }
+}
+
+</script>
+</body>
+</html>
