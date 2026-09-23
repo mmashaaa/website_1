@@ -58,7 +58,7 @@ a:hover{color:#6f3c26}
       </div>
     </div>
     <span class="qa-photo" style="display:block;aspect-ratio:4/5;overflow:hidden;border-radius:2px">
-      <img src="assets/images/the-land-from-which-space-was-removed.jpg" alt="Wulingyuan (Zhangjiajie), Hunan" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+      <img src="assets/images/the-land-from-which-space-was-removed.webp" alt="Wulingyuan (Zhangjiajie), Hunan" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
     </span>
   </div>
 </section>
@@ -196,8 +196,8 @@ class Component extends DCLogic {
       : articles;
 
     const visibleArticles = visible.map(a => ({
-      href: 'articles/' + a.slug + '.dc.html',
-      image: a.image || 'assets/images/' + a.slug + '.jpg',
+      href: 'products/' + a.slug + '.dc.html',
+      image: a.image || 'assets/images/' + a.slug + '.webp',
       alt: a.alt,
       title: a.title,
       excerpt: a.excerpt,
@@ -212,7 +212,7 @@ class Component extends DCLogic {
 
     const featuredArt = articles.find(a => a.slug === 'inside-tibets-largest-palace');
     const featured = featuredArt ? {
-      href: 'articles/' + featuredArt.slug + '.dc.html',
+      href: 'products/' + featuredArt.slug + '.dc.html',
       image: featuredArt.image,
       alt: featuredArt.alt,
       title: featuredArt.title,
